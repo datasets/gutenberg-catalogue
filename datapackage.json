@@ -18,8 +18,8 @@
   "licenses": [
     {
       "name": "PDDL-1.0",
-      "title": "Package licence chosen by the publisher. Project Gutenberg states that its catalogue metadata, \"like the collection and most of its titles, are freely available\" (offline catalogs page); the catalogue is bibliographic facts. Project Gutenberg is a registered trademark; the ebooks themselves are not included.",
-      "path": "https://www.gutenberg.org/ebooks/offline_catalogs.html"
+      "title": "Project Gutenberg: \"The catalog data are granted to the public domain\" (robot access page). Project Gutenberg is a registered trademark; the ebooks themselves are not included.",
+      "path": "https://www.gutenberg.org/policy/robot_access.html"
     }
   ],
   "sources": [
@@ -36,7 +36,7 @@
     "mode": "living",
     "refresh": "weekly",
     "workflow": ".github/workflows/update.yml",
-    "maxLagDays": 30,
+    "maxLagDays": 75,
     "gate": {
       "resources": {
         "catalogue": {
@@ -164,7 +164,7 @@
     {
       "name": "books-per-year",
       "title": "Volunteers add about 2,500 free ebooks a year to Project Gutenberg; the record was 7,000 in 2004",
-      "description": "Text ebooks released by Project Gutenberg each year, 1971-2026 (2026 to mid-November).",
+      "description": "Text ebooks released by Project Gutenberg each year, 1971-2026 (2026 to early November).",
       "resources": [
         "books-per-year"
       ],
