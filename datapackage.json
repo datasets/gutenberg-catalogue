@@ -1,7 +1,7 @@
 {
   "name": "gutenberg-catalogue",
   "title": "Project Gutenberg Catalogue: 78,500 Free Ebooks by Year, Language and Author",
-  "description": "Every item in Project Gutenberg, the oldest digital library of free ebooks: about 78,500 books and 1,250 audio books and other items, with release date, title, language, authors, subjects and bookshelves, plus books released per year and by language. Volunteers added 2,400 to 3,100 books a year in the 2020s; the record was 7,000 in 2004. Four in five books are in English. Updated weekly from Project Gutenberg's catalogue.",
+  "description": "Volunteers add 2,400 to 3,100 free ebooks a year to Project Gutenberg, the oldest digital library; the record was 7,000 in 2004, and four in five of its 78,500 books are in English. Every item in the catalogue, with release date, title, language, authors, subjects and bookshelves, plus books released per year and by language. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -184,7 +184,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#92400e"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
