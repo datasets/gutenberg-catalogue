@@ -1,10 +1,10 @@
-Project Gutenberg, the oldest digital library, now offers about 78,500 free ebooks, almost all of them books whose US copyright has expired. It began with the Declaration of Independence in 1971, passed 1,000 books in 1997 and 50,000 in 2016, and volunteers still add about 2,500 a year. This dataset lists every item in its catalogue, with release date, title, language, authors, subjects and bookshelves, plus the number of books released each year and by language, updated weekly from Project Gutenberg.
+Project Gutenberg, the oldest digital library, now offers about 78,500 free ebooks, most of them older books whose US copyright has expired. It began with the Declaration of Independence in 1971, passed 1,000 books in 1998 and 50,000 in 2016, and volunteers still add about 2,500 a year. This dataset lists every item in its catalogue, with release date, title, language, authors, subjects and bookshelves, plus the number of books released each year and by language, updated weekly from Project Gutenberg.
 
 ## What stands out
 
 - **2004 was the biggest year**, with 7,000 books released; the 2020s have run at 2,400 to 3,100 a year.
 - **Four in five books are in English** (62,000), followed by French (4,200), Finnish (3,700), German (2,400) and Dutch (1,100).
-- **Most authors are from the 19th and early 20th centuries.** Of books whose author has a known death year, 35,000 are by authors who died between 1900 and 1949, as works from the 1920s and 1930s enter the US public domain year by year.
+- **Most authors are from the 19th and early 20th centuries.** Of books whose author has a known death year, 35,000 are by authors who died between 1900 and 1949.
 - **Shakespeare has the most books** of any named author (336), ahead of Edward Bulwer-Lytton (226), Mark Twain (202), Alexandre Dumas (185) and Charles Dickens (181).
 
 ## Data
