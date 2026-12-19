@@ -1,0 +1,236 @@
+{
+  "name": "gutenberg-catalogue",
+  "title": "Project Gutenberg Catalogue: 78,500 Free Ebooks by Year, Language and Author",
+  "description": "Every item in Project Gutenberg, the oldest digital library of free ebooks: about 78,500 books and 1,250 audio books and other items, with release date, title, language, authors, subjects and bookshelves, plus books released per year and by language. Volunteers added 2,400 to 3,100 books a year in the 2020s; the record was 7,000 in 2004. Four in five books are in English. Updated weekly from Project Gutenberg's catalogue.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "Project Gutenberg",
+    "ebooks",
+    "free books",
+    "public domain books",
+    "library catalogue",
+    "literature",
+    "books",
+    "digital library",
+    "Public Domain Day"
+  ],
+  "licenses": [
+    {
+      "name": "PDDL-1.0",
+      "title": "Package licence chosen by the publisher. Project Gutenberg states that its catalogue metadata, \"like the collection and most of its titles, are freely available\" (offline catalogs page); the catalogue is bibliographic facts. Project Gutenberg is a registered trademark; the ebooks themselves are not included.",
+      "path": "https://www.gutenberg.org/ebooks/offline_catalogs.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project Gutenberg, offline catalogue (CSV), refreshed weekly",
+      "path": "https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv"
+    },
+    {
+      "title": "Project Gutenberg, offline catalogs page",
+      "path": "https://www.gutenberg.org/ebooks/offline_catalogs.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 30,
+    "gate": {
+      "resources": {
+        "catalogue": {
+          "key": "id",
+          "minRows": 75000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "books-per-year",
+      "path": "data/books-per-year.csv",
+      "title": "Text ebooks released per year and running total",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year the ebook was first released by Project Gutenberg."
+          },
+          {
+            "name": "books_released",
+            "type": "integer",
+            "description": "Text ebooks released that year (still in the catalogue)."
+          },
+          {
+            "name": "total_books",
+            "type": "integer",
+            "description": "Running total of text ebooks to the end of that year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "languages",
+      "path": "data/languages.csv",
+      "title": "Text ebooks by language",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "language"
+        ],
+        "fields": [
+          {
+            "name": "language",
+            "type": "string",
+            "description": "Language code (ISO 639-1 where one exists; several codes separated by '; ' for books in more than one language)."
+          },
+          {
+            "name": "books",
+            "type": "integer",
+            "description": "Text ebooks."
+          }
+        ]
+      }
+    },
+    {
+      "name": "catalogue",
+      "path": "data/catalogue.csv",
+      "title": "Every item in Project Gutenberg, one row per item",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "Project Gutenberg ebook number (the book is at https://www.gutenberg.org/ebooks/<id>)."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Item type: Text (ebooks), Sound (audio books), Dataset, Image, MovingImage, StillImage or Collection."
+          },
+          {
+            "name": "issued",
+            "type": "date",
+            "description": "Date Project Gutenberg released the item."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title (line breaks in the source replaced by spaces)."
+          },
+          {
+            "name": "language",
+            "type": "string",
+            "description": "Language code(s), separated by '; '."
+          },
+          {
+            "name": "authors",
+            "type": "string",
+            "description": "Authors, editors, translators and illustrators with birth and death years where known, separated by '; '."
+          },
+          {
+            "name": "subjects",
+            "type": "string",
+            "description": "Library of Congress subject headings, separated by '; '."
+          },
+          {
+            "name": "loc_class",
+            "type": "string",
+            "description": "Library of Congress classification codes, separated by '; '."
+          },
+          {
+            "name": "bookshelves",
+            "type": "string",
+            "description": "Project Gutenberg bookshelves and categories, separated by '; '."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "books-per-year",
+      "title": "Volunteers add about 2,500 free ebooks a year to Project Gutenberg; the record was 7,000 in 2004",
+      "description": "Text ebooks released by Project Gutenberg each year, 1971-2026 (2026 to mid-November).",
+      "resources": [
+        "books-per-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.books_released)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#92400e"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1970,
+                2027
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Ebooks released"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Ebooks released"
+            },
+            {
+              "field": "total_books",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Total by year end"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
