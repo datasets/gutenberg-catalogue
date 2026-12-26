@@ -164,7 +164,7 @@
     {
       "name": "books-per-year",
       "title": "Volunteers add about 2,500 free ebooks a year to Project Gutenberg; the record was 7,000 in 2004",
-      "description": "Text ebooks released by Project Gutenberg each year, 1971-2026 (2026 to early November).",
+      "description": "Text ebooks released by Project Gutenberg each year, 1971-2026 (2026 so far).",
       "resources": [
         "books-per-year"
       ],
